@@ -185,7 +185,22 @@ function countdown() {
   const days = Math.round((target-today)/86400000);
   $("countdown").textContent = days===0 ? "Экзамен сегодня!" : days<0 ? "Дата уже прошла" : days+" дн.";
 }
-document.querySelectorAll(".nav").forEach(b => b.onclick=()=>action(()=>showPage(b.dataset.page)));
+document.querySelectorAll(".nav").forEach(button => {
+  button.type = "button";
+  button.onclick = async () => {
+    const name = button.dataset.page;
+    if (!Object.hasOwn(titles, name)) return;
+    if (!state) {
+      notify("Сайт загружается. Попробуй через несколько секунд.");
+      return;
+    }
+    try {
+      await showPage(name);
+    } catch (error) {
+      if (page === name) notify(error.message || "Не удалось загрузить раздел. Попробуй ещё раз.", true);
+    }
+  };
+});
 $("start").onclick = () => action(()=>start());
 $("home-start").onclick = () => action(()=>start());
 $("repeat").onclick = () => action(()=>start(true));
