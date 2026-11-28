@@ -14,7 +14,7 @@ class Problem(Exception):
 def provider_config():
     provider = os.environ.get("AI_PROVIDER", "").strip().lower()
     if not provider:
-        provider = "openrouter" if os.environ.get("OPENROUTER_API_KEY") else "deepseek" if os.environ.get("DEEPSEEK_API_KEY") else "gemini"
+        provider = "openrouter" if os.environ.get("OPENROUTER_API_KEY") else "deepseek" if os.environ.get("DEEPSEEK_API_KEY") else "openrouter"
     if provider not in ("deepseek", "gemini", "openrouter", "jellee"):
         raise Problem("AI_PROVIDER должен быть deepseek, gemini, openrouter или jellee.", 503)
     prefix = provider.upper()

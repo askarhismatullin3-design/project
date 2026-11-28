@@ -12,10 +12,10 @@ services:
       - key: SECRET_KEY
         generateValue: true
       - key: AI_PROVIDER
-        value: deepseek
-      - key: DEEPSEEK_API_KEY
+        value: openrouter
+      - key: OPENROUTER_API_KEY
         sync: false
-      - key: DEEPSEEK_MODEL
-        value: deepseek-chat
+      - key: OPENROUTER_MODEL
+        value: openrouter/free
       - key: DATABASE_URL
         sync: false
